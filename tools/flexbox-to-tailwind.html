@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Interactive Flexbox to Tailwind CSS Playground — CSSLoom</title>
+  <meta name="description" content="Visually build CSS Flexbox layouts and instantly copy clean Tailwind CSS classes (flex, justify-between, items-center, gap-4) and raw CSS." />
+  <link rel="icon" href="../icon.png" />
+  <style>
+    :root { --bg:#070b14; --surface:#0f172a; --border:#1e293b; --text:#f8fafc; --muted:#94a3b8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    .wrap { max-width:1040px; margin:0 auto; padding:0 24px 60px; }
+    nav { display:flex; align-items:center; justify-content:space-between; padding:18px 0; border-bottom:1px solid var(--border); margin-bottom:30px; flex-wrap:wrap; gap:12px; }
+    .brand { display:flex; align-items:center; gap:9px; color:#fff; font-weight:800; font-size:17px; text-decoration:none; }
+    .brand img { width:26px; height:26px; border-radius:6px; }
+    .nav-links { display:flex; gap:14px; flex-wrap:wrap; }
+    .nav-links a { color:var(--muted); text-decoration:none; font-size:13px; font-weight:600; }
+    .nav-links a:hover, .nav-links a.active { color:#38bdf8; }
+    h1 { font-size:clamp(26px,4vw,38px); letter-spacing:-0.025em; margin-bottom:10px; }
+    .sub { color:var(--muted); font-size:15.5px; margin-bottom:24px; max-width:720px; }
+    .grid { display:grid; grid-template-columns:340px 1fr; gap:20px; }
+    @media (max-width:780px) { .grid { grid-template-columns:1fr; } }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:18px; display:flex; flex-direction:column; gap:12px; }
+    label { font-size:12.5px; font-weight:700; color:#cbd5e1; display:block; margin-bottom:4px; }
+    select { width:100%; background:#020617; color:#f8fafc; border:1px solid #334155; border-radius:8px; padding:8px 10px; font-size:13px; }
+    .canvas { min-height:220px; background:#020617; border:1px dashed #334155; border-radius:12px; padding:16px; display:flex; }
+    .item { background:linear-gradient(135deg,#4f46e5,#0ea5e9); color:#fff; font-weight:800; padding:14px 20px; border-radius:10px; font-size:14px; }
+    .item:nth-child(2) { padding:22px 20px; background:linear-gradient(135deg,#0ea5e9,#10b981); }
+    .code { background:#020617; border:1px solid #1e293b; border-radius:9px; padding:12px; font-family:ui-monospace,monospace; font-size:12.5px; color:#7dd3fc; }
+    .btn { background:linear-gradient(135deg,#4f46e5,#0ea5e9); color:#fff; border:none; border-radius:8px; padding:9px 14px; font-weight:700; font-size:13px; cursor:pointer; text-decoration:none; }
+    .cta-banner { margin-top:30px; background:linear-gradient(135deg,rgba(79,70,229,0.22),rgba(14,165,233,0.16)); border:1px solid rgba(56,189,248,0.4); border-radius:14px; padding:22px; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="../index.html"><img src="../icon.png" alt="CSSLoom" /> CSSLoom</a>
+      <div class="nav-links">
+        <a href="css-to-tailwind.html">CSS &rarr; Tailwind</a>
+        <a href="shadow-to-tailwind.html">Box Shadow</a>
+        <a class="active" href="flexbox-to-tailwind.html">Flexbox</a>
+        <a href="color-to-tailwind.html">Color Matcher</a>
+        <a href="wcag-contrast.html">WCAG</a>
+        <a href="svg-repair.html">SVG Repair</a>
+      </div>
+    </nav>
+
+    <h1>Interactive Flexbox to Tailwind CSS Generator</h1>
+    <p class="sub">Pick your Flexbox alignment, direction, wrap, and spacing — see the live layout update and copy clean Tailwind classes or raw CSS immediately.</p>
+
+    <div class="grid">
+      <div class="card">
+        <div><label>flex-direction</label><select id="f-dir"><option value="row|flex-row">row (flex-row)</option><option value="column|flex-col">column (flex-col)</option><option value="row-reverse|flex-row-reverse">row-reverse</option><option value="column-reverse|flex-col-reverse">column-reverse</option></select></div>
+        <div><label>justify-content</label><select id="f-just"><option value="flex-start|justify-start">flex-start</option><option value="center|justify-center">center</option><option value="space-between|justify-between" selected>space-between</option><option value="space-around|justify-around">space-around</option><option value="flex-end|justify-end">flex-end</option></select></div>
+        <div><label>align-items</label><select id="f-align"><option value="center|items-center" selected>center</option><option value="flex-start|items-start">flex-start</option><option value="flex-end|items-end">flex-end</option><option value="stretch|items-stretch">stretch</option><option value="baseline|items-baseline">baseline</option></select></div>
+        <div><label>flex-wrap</label><select id="f-wrap"><option value="nowrap|flex-nowrap">nowrap</option><option value="wrap|flex-wrap" selected>wrap</option></select></div>
+        <div><label>gap</label><select id="f-gap"><option value="8px|gap-2">8px (gap-2)</option><option value="12px|gap-3">12px (gap-3)</option><option value="16px|gap-4" selected>16px (gap-4)</option><option value="24px|gap-6">24px (gap-6)</option><option value="32px|gap-8">32px (gap-8)</option></select></div>
+      </div>
+
+      <div class="card">
+        <div id="canvas" class="canvas">
+          <div class="item">Item 1</div>
+          <div class="item">Item 2 (Tall)</div>
+          <div class="item">Item 3</div>
+        </div>
+        <div id="out-tw" class="code"></div>
+        <div id="out-css" class="code" style="color:#fde68a;white-space:pre;"></div>
+        <div style="display:flex;gap:10px;align-items:center;">
+          <button id="btn-copy-tw" class="btn" type="button">Copy Tailwind Classes</button>
+          <button id="btn-copy-css" class="btn" style="background:#1e293b;border:1px solid #334155;" type="button">Copy CSS</button>
+          <span id="msg" style="font-size:12.5px;color:#34d399;"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-banner">
+      <div>
+        <h2 style="font-size:19px;margin-bottom:4px;">Inspect any Flexbox or Grid container live on any website</h2>
+        <p style="font-size:14px;color:#cbd5e1;">CSSLoom translates real webpage layouts straight into Tailwind CSS or React JSX in 1 click.</p>
+      </div>
+      <a class="btn" href="../index.html#install">Install CSSLoom Free</a>
+    </div>
+  </div>
+  <script>
+    const ids = ["f-dir","f-just","f-align","f-wrap","f-gap"];
+    const canvas = document.getElementById("canvas"), outTw = document.getElementById("out-tw"), outCss = document.getElementById("out-css"), msg = document.getElementById("msg");
+    function update() {
+      const [dir, dirTw] = document.getElementById("f-dir").value.split("|");
+      const [just, justTw] = document.getElementById("f-just").value.split("|");
+      const [align, alignTw] = document.getElementById("f-align").value.split("|");
+      const [wrap, wrapTw] = document.getElementById("f-wrap").value.split("|");
+      const [gap, gapTw] = document.getElementById("f-gap").value.split("|");
+      canvas.style.flexDirection = dir;
+      canvas.style.justifyContent = just;
+      canvas.style.alignItems = align;
+      canvas.style.flexWrap = wrap;
+      canvas.style.gap = gap;
+      const classes = ["flex", dir !== "row" ? dirTw : null, wrap !== "nowrap" ? wrapTw : null, justTw, alignTw, gapTw].filter(Boolean).join(" ");
+      outTw.textContent = classes;
+      outCss.textContent = `display: flex;\nflex-direction: ${dir};\nflex-wrap: ${wrap};\njustify-content: ${just};\nalign-items: ${align};\ngap: ${gap};`;
+    }
+    ids.forEach((id) => document.getElementById(id).addEventListener("change", update));
+    document.getElementById("btn-copy-tw").addEventListener("click", () => { navigator.clipboard.writeText(outTw.textContent); msg.textContent = "Copied Tailwind classes!"; });
+    document.getElementById("btn-copy-css").addEventListener("click", () => { navigator.clipboard.writeText(outCss.textContent); msg.textContent = "Copied CSS!"; });
+    update();
+  </script>
+</body>
+</html>

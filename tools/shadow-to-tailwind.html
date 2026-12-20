@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free CSS Box-Shadow to Tailwind CSS Generator & Converter — CSSLoom</title>
+  <meta name="description" content="Build visual CSS box shadows or paste any CSS box-shadow to get clean Tailwind CSS classes (shadow-md, shadow-xl, or arbitrary shadow-[...]) instantly in your browser." />
+  <link rel="icon" href="../icon.png" />
+  <style>
+    :root { --bg:#070b14; --surface:#0f172a; --border:#1e293b; --text:#f8fafc; --muted:#94a3b8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    .wrap { max-width:1040px; margin:0 auto; padding:0 24px 60px; }
+    nav { display:flex; align-items:center; justify-content:space-between; padding:18px 0; border-bottom:1px solid var(--border); margin-bottom:30px; flex-wrap:wrap; gap:12px; }
+    .brand { display:flex; align-items:center; gap:9px; color:#fff; font-weight:800; font-size:17px; text-decoration:none; }
+    .brand img { width:26px; height:26px; border-radius:6px; }
+    .nav-links { display:flex; gap:14px; flex-wrap:wrap; }
+    .nav-links a { color:var(--muted); text-decoration:none; font-size:13px; font-weight:600; }
+    .nav-links a:hover, .nav-links a.active { color:#38bdf8; }
+    h1 { font-size:clamp(26px,4vw,38px); letter-spacing:-0.025em; margin-bottom:10px; }
+    .sub { color:var(--muted); font-size:15.5px; margin-bottom:24px; max-width:720px; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+    @media (max-width:760px) { .grid { grid-template-columns:1fr; } }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:20px; display:flex; flex-direction:column; gap:14px; }
+    .ctrl { display:flex; flex-direction:column; gap:5px; }
+    .ctrl-head { display:flex; justify-content:space-between; font-size:13px; color:#cbd5e1; font-weight:600; }
+    input[type="range"] { width:100%; accent-color:#38bdf8; }
+    .stage { background:#f8fafc; border-radius:12px; height:220px; display:flex; align-items:center; justify-content:center; }
+    .box { width:170px; height:110px; background:#ffffff; border-radius:14px; display:flex; align-items:center; justify-content:center; color:#0f172a; font-weight:700; font-size:14px; border:1px solid #e2e8f0; }
+    .code { background:#020617; border:1px solid #1e293b; border-radius:9px; padding:11px 13px; font-family:ui-monospace,monospace; font-size:12.5px; color:#7dd3fc; word-break:break-word; }
+    .row { display:flex; gap:8px; flex-wrap:wrap; }
+    .btn { background:linear-gradient(135deg,#4f46e5,#0ea5e9); color:#fff; border:none; border-radius:8px; padding:9px 14px; font-weight:700; font-size:13px; cursor:pointer; text-decoration:none; }
+    .btn-ghost { background:#1e293b; color:#e2e8f0; border:1px solid #334155; }
+    .cta-banner { margin-top:30px; background:linear-gradient(135deg,rgba(79,70,229,0.22),rgba(14,165,233,0.16)); border:1px solid rgba(56,189,248,0.4); border-radius:14px; padding:22px; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="../index.html"><img src="../icon.png" alt="CSSLoom" /> CSSLoom</a>
+      <div class="nav-links">
+        <a href="css-to-tailwind.html">CSS &rarr; Tailwind</a>
+        <a class="active" href="shadow-to-tailwind.html">Box Shadow</a>
+        <a href="flexbox-to-tailwind.html">Flexbox</a>
+        <a href="color-to-tailwind.html">Color Matcher</a>
+        <a href="wcag-contrast.html">WCAG</a>
+        <a href="svg-repair.html">SVG Repair</a>
+      </div>
+    </nav>
+
+    <h1>CSS Box-Shadow to Tailwind CSS Generator</h1>
+    <p class="sub">Dial in smooth elevation shadows visually and copy both clean CSS and Tailwind CSS arbitrary or preset utility classes in one click.</p>
+
+    <div class="grid">
+      <div class="card">
+        <div class="ctrl"><div class="ctrl-head"><span>Horizontal Offset (X)</span><span id="v-x">0px</span></div><input id="r-x" type="range" min="-40" max="40" value="0" /></div>
+        <div class="ctrl"><div class="ctrl-head"><span>Vertical Offset (Y)</span><span id="v-y">12px</span></div><input id="r-y" type="range" min="-40" max="60" value="12" /></div>
+        <div class="ctrl"><div class="ctrl-head"><span>Blur Radius</span><span id="v-b">28px</span></div><input id="r-b" type="range" min="0" max="80" value="28" /></div>
+        <div class="ctrl"><div class="ctrl-head"><span>Spread Radius</span><span id="v-s">-4px</span></div><input id="r-s" type="range" min="-30" max="30" value="-4" /></div>
+        <div class="ctrl"><div class="ctrl-head"><span>Opacity</span><span id="v-o">18%</span></div><input id="r-o" type="range" min="2" max="70" value="18" /></div>
+        <div class="row" style="align-items:center;">
+          <label style="font-size:13px;color:#cbd5e1;font-weight:600;display:flex;align-items:center;gap:8px;">
+            Shadow Color: <input id="c-col" type="color" value="#0f172a" />
+          </label>
+          <button id="btn-preset-soft" class="btn btn-ghost" type="button">Soft Card</button>
+          <button id="btn-preset-glow" class="btn btn-ghost" type="button">Indigo Glow</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="stage"><div id="preview-box" class="box">Shadow Preview</div></div>
+        <div>
+          <div style="font-size:12px;color:#94a3b8;margin-bottom:4px;font-weight:700;">Tailwind Exact Arbitrary Class</div>
+          <div id="out-tw-exact" class="code"></div>
+        </div>
+        <div>
+          <div style="font-size:12px;color:#94a3b8;margin-bottom:4px;font-weight:700;">Nearest Tailwind Preset + Raw CSS</div>
+          <div id="out-css" class="code" style="color:#fde68a;"></div>
+        </div>
+        <div class="row">
+          <button id="btn-copy-tw" class="btn" type="button">Copy Tailwind Class</button>
+          <button id="btn-copy-css" class="btn btn-ghost" type="button">Copy CSS</button>
+          <span id="msg" style="font-size:12.5px;color:#34d399;align-self:center;"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-banner">
+      <div>
+        <h2 style="font-size:19px;margin-bottom:4px;">Copy box-shadows &amp; full Tailwind styles from any live site on hover</h2>
+        <p style="font-size:14px;color:#cbd5e1;">Install CSSLoom (Chrome, Edge &amp; Firefox) — 7-day full Pro trial, $15 lifetime, zero subscription.</p>
+      </div>
+      <a class="btn" href="../index.html#install">Get CSSLoom Extension</a>
+    </div>
+  </div>
+
+  <script>
+    const rx = document.getElementById("r-x"), ry = document.getElementById("r-y"), rb = document.getElementById("r-b"),
+          rs = document.getElementById("r-s"), ro = document.getElementById("r-o"), cc = document.getElementById("c-col");
+    const preview = document.getElementById("preview-box"), outTw = document.getElementById("out-tw-exact"),
+          outCss = document.getElementById("out-css"), msg = document.getElementById("msg");
+
+    function hexToRgb(hex) {
+      const n = parseInt(hex.slice(1), 16);
+      return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    }
+
+    function update() {
+      const x = rx.value, y = ry.value, b = rb.value, s = rs.value, o = (ro.value / 100).toFixed(2);
+      document.getElementById("v-x").textContent = `${x}px`;
+      document.getElementById("v-y").textContent = `${y}px`;
+      document.getElementById("v-b").textContent = `${b}px`;
+      document.getElementById("v-s").textContent = `${s}px`;
+      document.getElementById("v-o").textContent = `${ro.value}%`;
+
+      const [r, g, bl] = hexToRgb(cc.value);
+      const cssVal = `${x}px ${y}px ${b}px ${s}px rgba(${r}, ${g}, ${bl}, ${o})`;
+      preview.style.boxShadow = cssVal;
+      const preset = b <= 2 ? "shadow-sm" : b <= 8 ? "shadow" : b <= 16 ? "shadow-md" : b <= 24 ? "shadow-lg" : b <= 36 ? "shadow-xl" : "shadow-2xl";
+      outTw.textContent = `shadow-[${x}px_${y}px_${b}px_${s}px_rgba(${r},${g},${bl},${o})]`;
+      outCss.textContent = `/* Nearest preset: ${preset} */\nbox-shadow: ${cssVal};`;
+    }
+
+    [rx, ry, rb, rs, ro, cc].forEach((el) => el.addEventListener("input", update));
+    document.getElementById("btn-preset-soft").addEventListener("click", () => { rx.value=0; ry.value=10; rb.value=25; rs.value=-5; ro.value=12; cc.value="#0f172a"; update(); });
+    document.getElementById("btn-preset-glow").addEventListener("click", () => { rx.value=0; ry.value=12; rb.value=32; rs.value=-4; ro.value=38; cc.value="#4f46e5"; update(); });
+    document.getElementById("btn-copy-tw").addEventListener("click", () => { navigator.clipboard.writeText(outTw.textContent); msg.textContent = "Copied Tailwind shadow!"; });
+    document.getElementById("btn-copy-css").addEventListener("click", () => { navigator.clipboard.writeText(outCss.textContent.split("\n")[1]); msg.textContent = "Copied CSS box-shadow!"; });
+    update();
+  </script>
+</body>
+</html>
