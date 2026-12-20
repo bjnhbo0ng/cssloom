@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Online SVG ViewBox Fixer & Sanitizer — CSSLoom</title>
+  <meta name="description" content="Automatically repair broken inline SVGs: adds missing xmlns and viewBox attributes, replaces currentColor, strips unsafe scripts, and downloads clean .svg files locally." />
+  <link rel="icon" href="../icon.png" />
+  <style>
+    :root { --bg:#070b14; --surface:#0f172a; --border:#1e293b; --text:#f8fafc; --muted:#94a3b8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    .wrap { max-width:1040px; margin:0 auto; padding:0 24px 60px; }
+    nav { display:flex; align-items:center; justify-content:space-between; padding:18px 0; border-bottom:1px solid var(--border); margin-bottom:32px; flex-wrap:wrap; gap:12px; }
+    .brand { display:flex; align-items:center; gap:9px; color:#fff; font-weight:800; font-size:17px; text-decoration:none; }
+    .brand img { width:26px; height:26px; border-radius:6px; }
+    .nav-links { display:flex; gap:16px; flex-wrap:wrap; }
+    .nav-links a { color:var(--muted); text-decoration:none; font-size:13.5px; font-weight:600; }
+    .nav-links a:hover, .nav-links a.active { color:#38bdf8; }
+    h1 { font-size:clamp(26px,4vw,38px); letter-spacing:-0.025em; margin-bottom:10px; }
+    .sub { color:var(--muted); font-size:15.5px; margin-bottom:24px; max-width:720px; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    @media (max-width:760px) { .grid { grid-template-columns:1fr; } }
+    .panel { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:16px; display:flex; flex-direction:column; gap:10px; }
+    textarea { width:100%; min-height:210px; background:#020617; color:#7dd3fc; border:1px solid #1e293b; border-radius:10px; padding:12px; font-family:ui-monospace,monospace; font-size:12.5px; }
+    .checker {
+      height:160px; border-radius:10px; display:flex; align-items:center; justify-content:center;
+      background-color:#1e293b;
+      background-image:linear-gradient(45deg,#334155 25%,transparent 25%),linear-gradient(-45deg,#334155 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#334155 75%),linear-gradient(-45deg,transparent 75%,#334155 75%);
+      background-size:14px 14px; background-position:0 0,0 7px,7px -7px,-7px 0;
+    }
+    .checker img { max-width:120px; max-height:120px; }
+    .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+    .btn { background:linear-gradient(135deg,#4f46e5,#0ea5e9); color:#fff; border:none; border-radius:8px; padding:9px 15px; font-weight:700; font-size:13px; cursor:pointer; text-decoration:none; }
+    .btn-green { background:#10b981; color:#022c22; }
+    .log { font-size:12.5px; color:#34d399; font-family:ui-monospace,monospace; }
+    .cta-banner { margin-top:30px; background:linear-gradient(135deg,rgba(79,70,229,0.22),rgba(14,165,233,0.16)); border:1px solid rgba(56,189,248,0.4); border-radius:14px; padding:22px; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="../index.html"><img src="../icon.png" alt="CSSLoom" /> CSSLoom</a>
+      <div class="nav-links">
+        <a href="css-to-tailwind.html">CSS &rarr; Tailwind</a>
+        <a href="wcag-contrast.html">WCAG Contrast</a>
+        <a class="active" href="svg-repair.html">SVG Repair</a>
+        <a href="../alternatives/css-scan-alternative.html">Compare ($15 vs $120)</a>
+        <a href="../privacy.html">Privacy</a>
+      </div>
+    </nav>
+
+    <h1>Free Online SVG ViewBox Fixer &amp; Sanitizer</h1>
+    <p class="sub">Copied an inline &lt;svg&gt; from DevTools that won't open in Figma or renders invisible? Paste it below to auto-add <code>xmlns</code> &amp; <code>viewBox</code>, replace <code>currentColor</code>, and strip unsafe scripts.</p>
+
+    <div class="grid">
+      <div class="panel">
+        <div class="row" style="justify-content:space-between;">
+          <strong>Raw Inline SVG Input</strong>
+          <label style="font-size:12.5px;color:#cbd5e1;display:flex;align-items:center;gap:6px;">
+            Replace currentColor: <input id="resolve-color" type="color" value="#38bdf8" />
+          </label>
+        </div>
+        <textarea id="svg-in" spellcheck="false"><svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="2">
+  <polygon points="26 4 6 28 24 28 22 44 42 20 24 20 26 4"/>
+</svg></textarea>
+      </div>
+      <div class="panel">
+        <strong>Repaired Preview &amp; Clean Output</strong>
+        <div class="checker"><img id="svg-preview" alt="Repaired SVG preview" /></div>
+        <div id="repair-log" class="log"></div>
+        <textarea id="svg-out" readonly style="min-height:110px;color:#34d399;"></textarea>
+        <div class="row">
+          <button id="btn-copy" class="btn" type="button">Copy Clean SVG</button>
+          <button id="btn-dl" class="btn btn-green" type="button">Download .svg</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-banner">
+      <div>
+        <h2 style="font-size:19px;margin-bottom:4px;">Extract &amp; auto-repair EVERY SVG on a webpage in 1 click</h2>
+        <p style="font-size:14px;color:#cbd5e1;">Press <strong>Alt+Shift+A</strong> with CSSLoom to scan all SVGs, colors, fonts &amp; images locally — $15 one-time, no subscription.</p>
+      </div>
+      <a class="btn" href="../index.html#install">Get CSSLoom Extension</a>
+    </div>
+  </div>
+
+  <script>
+    const svgIn = document.getElementById("svg-in");
+    const svgOut = document.getElementById("svg-out");
+    const preview = document.getElementById("svg-preview");
+    const logEl = document.getElementById("repair-log");
+    const colorPick = document.getElementById("resolve-color");
+
+    function repair() {
+      const fixes = [];
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(svgIn.value.trim(), "image/svg+xml");
+      const svg = doc.querySelector("svg");
+      if (!svg) {
+        logEl.textContent = "Please paste valid <svg>...</svg> markup.";
+        svgOut.value = "";
+        preview.removeAttribute("src");
+        return;
+      }
+      svg.querySelectorAll("script, foreignObject").forEach((n) => { n.remove(); fixes.push("stripped unsafe tags"); });
+      for (const node of [svg, ...Array.from(svg.querySelectorAll("*"))]) {
+        for (const attr of Array.from(node.attributes)) {
+          if (attr.name.toLowerCase().startsWith("on")) {
+            node.removeAttribute(attr.name);
+            fixes.push(`removed ${attr.name}`);
+          }
+        }
+      }
+      if (!svg.getAttribute("xmlns")) {
+        svg.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+        fixes.push("added xmlns");
+      }
+      if (!svg.getAttribute("viewBox")) {
+        const w = parseFloat(svg.getAttribute("width")) || 24;
+        const h = parseFloat(svg.getAttribute("height")) || 24;
+        svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+        fixes.push(`added viewBox="0 0 ${w} ${h}"`);
+      }
+      let out = new XMLSerializer().serializeToString(svg);
+      if (out.includes("currentColor")) {
+        out = out.replace(/currentColor/g, colorPick.value);
+        fixes.push(`resolved currentColor → ${colorPick.value}`);
+      }
+      svgOut.value = out;
+      preview.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(out);
+      logEl.textContent = fixes.length ? `Fixed: ${fixes.join(" · ")}` : "SVG is clean and Figma-ready!";
+    }
+
+    svgIn.addEventListener("input", repair);
+    colorPick.addEventListener("input", repair);
+    document.getElementById("btn-copy").addEventListener("click", () => {
+      navigator.clipboard.writeText(svgOut.value);
+      logEl.textContent = "Copied repaired SVG to clipboard!";
+    });
+    document.getElementById("btn-dl").addEventListener("click", () => {
+      const blob = new Blob([svgOut.value], { type: "image/svg+xml" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = "repaired-icon.svg"; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+    repair();
+  </script>
+</body>
+</html>

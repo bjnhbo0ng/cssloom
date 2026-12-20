@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free WCAG 2.1 Color Contrast Checker & Tailwind Matcher — CSSLoom</title>
+  <meta name="description" content="Check WCAG 2.1 AAA/AA color contrast ratios instantly and find the nearest Tailwind CSS color token. 100% client-side, zero tracking." />
+  <link rel="icon" href="../icon.png" />
+  <style>
+    :root { --bg:#070b14; --surface:#0f172a; --border:#1e293b; --text:#f8fafc; --muted:#94a3b8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    .wrap { max-width:1000px; margin:0 auto; padding:0 24px 60px; }
+    nav { display:flex; align-items:center; justify-content:space-between; padding:18px 0; border-bottom:1px solid var(--border); margin-bottom:32px; flex-wrap:wrap; gap:12px; }
+    .brand { display:flex; align-items:center; gap:9px; color:#fff; font-weight:800; font-size:17px; text-decoration:none; }
+    .brand img { width:26px; height:26px; border-radius:6px; }
+    .nav-links { display:flex; gap:16px; flex-wrap:wrap; }
+    .nav-links a { color:var(--muted); text-decoration:none; font-size:13.5px; font-weight:600; }
+    .nav-links a:hover, .nav-links a.active { color:#38bdf8; }
+    h1 { font-size:clamp(26px,4vw,38px); letter-spacing:-0.025em; margin-bottom:10px; }
+    .sub { color:var(--muted); font-size:15.5px; margin-bottom:26px; max-width:680px; }
+    .layout { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+    @media (max-width:740px) { .layout { grid-template-columns:1fr; } }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:20px; }
+    .field { margin-bottom:16px; }
+    label { display:block; font-size:13px; font-weight:700; color:#cbd5e1; margin-bottom:6px; }
+    .color-row { display:flex; gap:10px; align-items:center; }
+    input[type="color"] { width:52px; height:42px; border:1px solid #334155; border-radius:8px; background:#020617; cursor:pointer; }
+    input[type="text"] { flex:1; background:#020617; border:1px solid #334155; color:#fff; border-radius:8px; padding:10px 12px; font-family:ui-monospace,monospace; font-size:14px; }
+    .token-hint { margin-top:6px; font-size:12px; color:#7dd3fc; font-family:ui-monospace,monospace; }
+    .ratio-box { text-align:center; padding:22px; border-radius:12px; background:#020617; border:1px solid #1e293b; margin-bottom:16px; }
+    .ratio-num { font-size:48px; font-weight:800; letter-spacing:-0.03em; }
+    .grades { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:14px; }
+    .g { padding:8px; border-radius:8px; font-size:12px; font-weight:700; }
+    .pass { background:rgba(16,185,129,0.18); color:#34d399; border:1px solid rgba(52,211,153,0.35); }
+    .fail { background:rgba(239,68,68,0.16); color:#f87171; border:1px solid rgba(248,113,113,0.35); }
+    .preview { border-radius:12px; padding:24px; border:1px solid rgba(148,163,184,0.25); }
+    .btn { background:linear-gradient(135deg,#4f46e5,#0ea5e9); color:#fff; border:none; border-radius:8px; padding:9px 16px; font-weight:700; font-size:13.5px; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; }
+    .cta-banner { margin-top:30px; background:linear-gradient(135deg,rgba(79,70,229,0.22),rgba(14,165,233,0.16)); border:1px solid rgba(56,189,248,0.4); border-radius:14px; padding:22px; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="../index.html"><img src="../icon.png" alt="CSSLoom" /> CSSLoom</a>
+      <div class="nav-links">
+        <a href="css-to-tailwind.html">CSS &rarr; Tailwind</a>
+        <a class="active" href="wcag-contrast.html">WCAG Contrast</a>
+        <a href="svg-repair.html">SVG Repair</a>
+        <a href="../alternatives/css-scan-alternative.html">Compare ($15 vs $120)</a>
+        <a href="../privacy.html">Privacy</a>
+      </div>
+    </nav>
+
+    <h1>WCAG 2.1 Color Contrast Checker &amp; Tailwind Matcher</h1>
+    <p class="sub">Test accessibility contrast ratios (AA / AAA) in real time and instantly match any hex color to its closest Tailwind CSS palette token.</p>
+
+    <div class="layout">
+      <div class="card">
+        <div class="field">
+          <label for="fg-text">Foreground (Text Color)</label>
+          <div class="color-row">
+            <input id="fg-pick" type="color" value="#ffffff" />
+            <input id="fg-text" type="text" value="#ffffff" />
+          </div>
+          <div id="fg-tw" class="token-hint"></div>
+        </div>
+        <div class="field">
+          <label for="bg-text">Background Color</label>
+          <div class="color-row">
+            <input id="bg-pick" type="color" value="#4f46e5" />
+            <input id="bg-text" type="text" value="#4f46e5" />
+          </div>
+          <div id="bg-tw" class="token-hint"></div>
+        </div>
+        <button id="btn-swap" class="btn" style="background:#1e293b;border:1px solid #334155;" type="button">&#8644; Swap Colors</button>
+      </div>
+
+      <div class="card">
+        <div class="ratio-box">
+          <div style="font-size:12px;color:#94a3b8;text-transform:uppercase;letter-spacing:0.06em;">WCAG 2.1 Contrast Ratio</div>
+          <div id="ratio-num" class="ratio-num">8.59:1</div>
+          <div class="grades">
+            <div id="g-aa-large" class="g pass">AA Large (3:1)</div>
+            <div id="g-aa" class="g pass">AA Normal (4.5:1)</div>
+            <div id="g-aaa" class="g pass">AAA (7:1)</div>
+          </div>
+        </div>
+        <div id="live-preview" class="preview">
+          <h3 style="font-size:20px;margin-bottom:6px;">Accessible UI Preview</h3>
+          <p style="font-size:14px;">Normal body text (14px) should meet at least 4.5:1 for WCAG AA compliance, or 7:1 for AAA.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta-banner">
+      <div>
+        <h2 style="font-size:19px;margin-bottom:4px;">Check WCAG contrast automatically on hover across any website</h2>
+        <p style="font-size:14px;color:#cbd5e1;">CSSLoom computes effective background contrast (even over translucent layers) directly in your hover card — free forever.</p>
+      </div>
+      <a class="btn" href="../index.html#install">Install CSSLoom Free</a>
+    </div>
+  </div>
+
+  <script src="../lib/color.js"></script>
+  <script>
+    const fgPick = document.getElementById("fg-pick");
+    const fgText = document.getElementById("fg-text");
+    const bgPick = document.getElementById("bg-pick");
+    const bgText = document.getElementById("bg-text");
+    const fgTw = document.getElementById("fg-tw");
+    const bgTw = document.getElementById("bg-tw");
+    const ratioNum = document.getElementById("ratio-num");
+    const gLarge = document.getElementById("g-aa-large");
+    const gAa = document.getElementById("g-aa");
+    const gAaa = document.getElementById("g-aaa");
+    const preview = document.getElementById("live-preview");
+
+    function update() {
+      const fg = window.CSSLoom.Color.parseColor(fgText.value);
+      const bg = window.CSSLoom.Color.parseColor(bgText.value);
+      if (!fg || !bg) return;
+      const fgHex = window.CSSLoom.Color.toHex(fg);
+      const bgHex = window.CSSLoom.Color.toHex(bg);
+      fgPick.value = fgHex;
+      bgPick.value = bgHex;
+
+      const fgMatch = window.CSSLoom.Color.nearestTailwindColor(fg);
+      const bgMatch = window.CSSLoom.Color.nearestTailwindColor(bg);
+      fgTw.textContent = `Tailwind: text-${fgMatch.token} · ${window.CSSLoom.Color.toHsl(fg)}`;
+      bgTw.textContent = `Tailwind: bg-${bgMatch.token} · ${window.CSSLoom.Color.toHsl(bg)}`;
+
+      const res = window.CSSLoom.Color.contrastRatio(fg, bg);
+      ratioNum.textContent = `${res.ratio}:1`;
+      gLarge.className = `g ${res.ratio >= 3 ? "pass" : "fail"}`;
+      gLarge.textContent = `${res.ratio >= 3 ? "✓" : "✕"} AA Large (3:1)`;
+      gAa.className = `g ${res.ratio >= 4.5 ? "pass" : "fail"}`;
+      gAa.textContent = `${res.ratio >= 4.5 ? "✓" : "✕"} AA Normal (4.5:1)`;
+      gAaa.className = `g ${res.ratio >= 7 ? "pass" : "fail"}`;
+      gAaa.textContent = `${res.ratio >= 7 ? "✓" : "✕"} AAA (7:1)`;
+
+      preview.style.color = fgHex;
+      preview.style.backgroundColor = bgHex;
+    }
+
+    fgPick.addEventListener("input", () => { fgText.value = fgPick.value; update(); });
+    bgPick.addEventListener("input", () => { bgText.value = bgPick.value; update(); });
+    fgText.addEventListener("input", update);
+    bgText.addEventListener("input", update);
+    document.getElementById("btn-swap").addEventListener("click", () => {
+      const tmp = fgText.value;
+      fgText.value = bgText.value;
+      bgText.value = tmp;
+      update();
+    });
+    update();
+  </script>
+</body>
+</html>

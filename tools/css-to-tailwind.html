@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Online CSS to Tailwind CSS Converter — CSSLoom</title>
+  <meta name="description" content="Convert raw CSS into clean Tailwind CSS utility classes instantly in your browser. Supports 120+ CSS properties, Palette Scale vs Exact arbitrary mode, 100% local." />
+  <link rel="icon" href="../icon.png" />
+  <style>
+    :root { --bg:#070b14; --surface:#0f172a; --border:#1e293b; --text:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    .wrap { max-width:1060px; margin:0 auto; padding:0 24px 60px; }
+    nav { display:flex; align-items:center; justify-content:space-between; padding:18px 0; border-bottom:1px solid var(--border); margin-bottom:32px; flex-wrap:wrap; gap:12px; }
+    .brand { display:flex; align-items:center; gap:9px; color:#fff; font-weight:800; font-size:17px; text-decoration:none; }
+    .brand img { width:26px; height:26px; border-radius:6px; }
+    .nav-links { display:flex; gap:16px; flex-wrap:wrap; }
+    .nav-links a { color:var(--muted); text-decoration:none; font-size:13.5px; font-weight:600; }
+    .nav-links a:hover, .nav-links a.active { color:#38bdf8; }
+    h1 { font-size:clamp(26px,4vw,38px); letter-spacing:-0.025em; margin-bottom:10px; }
+    .sub { color:var(--muted); font-size:15.5px; margin-bottom:24px; max-width:720px; }
+    .toolbar { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px; flex-wrap:wrap; }
+    .seg { display:inline-flex; background:#0f172a; border:1px solid var(--border); border-radius:8px; padding:3px; }
+    .seg button { border:none; background:transparent; color:var(--muted); padding:6px 13px; border-radius:6px; font-size:13px; font-weight:600; cursor:pointer; }
+    .seg button.active { background:#334155; color:#fff; }
+    .btn { background:linear-gradient(135deg,#4f46e5,#0ea5e9); color:#fff; border:none; border-radius:8px; padding:9px 16px; font-weight:700; font-size:13.5px; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:6px; }
+    .btn-ghost { background:#1e293b; color:#e2e8f0; border:1px solid #334155; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    @media (max-width:760px) { .grid { grid-template-columns:1fr; } }
+    .panel { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:16px; display:flex; flex-direction:column; gap:10px; }
+    .panel-head { display:flex; justify-content:space-between; align-items:center; font-size:13px; font-weight:700; color:#cbd5e1; }
+    textarea { width:100%; min-height:260px; background:#020617; color:#fde68a; border:1px solid #1e293b; border-radius:10px; padding:14px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; line-height:1.6; resize:vertical; }
+    textarea:focus { outline:none; border-color:#38bdf8; }
+    .chips { display:flex; flex-wrap:wrap; gap:7px; min-height:90px; align-content:flex-start; background:#020617; border:1px solid #1e293b; border-radius:10px; padding:14px; }
+    .chip { background:rgba(56,189,248,0.14); border:1px solid rgba(56,189,248,0.32); color:#7dd3fc; padding:4px 9px; border-radius:6px; font-family:ui-monospace,monospace; font-size:12.5px; cursor:pointer; }
+    .chip:hover { background:rgba(56,189,248,0.28); color:#fff; }
+    .out-box { background:#020617; border:1px solid #1e293b; border-radius:10px; padding:12px; font-family:ui-monospace,monospace; font-size:12.5px; color:#34d399; word-break:break-word; }
+    .cta-banner { margin-top:32px; background:linear-gradient(135deg,rgba(79,70,229,0.22),rgba(14,165,233,0.16)); border:1px solid rgba(56,189,248,0.4); border-radius:14px; padding:22px 24px; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+    .cta-banner h2 { font-size:19px; margin-bottom:4px; }
+    .cta-banner p { font-size:14px; color:#cbd5e1; }
+    .toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:#10b981; color:#022c22; font-weight:700; padding:8px 16px; border-radius:999px; font-size:13px; display:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="../index.html"><img src="../icon.png" alt="CSSLoom" /> CSSLoom</a>
+      <div class="nav-links">
+        <a class="active" href="css-to-tailwind.html">CSS &rarr; Tailwind</a>
+        <a href="wcag-contrast.html">WCAG Contrast</a>
+        <a href="svg-repair.html">SVG Repair</a>
+        <a href="../alternatives/css-scan-alternative.html">Compare ($15 vs $120)</a>
+        <a href="../privacy.html">Privacy</a>
+      </div>
+    </nav>
+
+    <h1>Free Online CSS to Tailwind CSS Converter</h1>
+    <p class="sub">Paste any CSS declarations below to convert them instantly into clean Tailwind utility classes. Runs 100% locally in your browser — powered by the exact engine inside the CSSLoom browser extension.</p>
+
+    <div class="toolbar">
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <div class="seg">
+          <button id="btn-scale" class="active" type="button">Tailwind Scale (bg-indigo-600 p-4)</button>
+          <button id="btn-exact" type="button">Exact Arbitrary (bg-[#4f46e5])</button>
+        </div>
+        <button id="btn-sample" class="btn btn-ghost" type="button">Load Card Sample</button>
+      </div>
+      <button id="btn-copy" class="btn" type="button">Copy Tailwind Classes</button>
+    </div>
+
+    <div class="grid">
+      <div class="panel">
+        <div class="panel-head"><span>Input CSS</span><span style="color:#64748b;font-weight:500;">Selector optional</span></div>
+        <textarea id="css-input" spellcheck="false">.cta-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #4f46e5;
+  border-radius: 12px;
+  box-shadow: 0 10px 15px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+}</textarea>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><span>Tailwind Output</span><span id="count-label" style="color:#38bdf8;">0 classes</span></div>
+        <div id="tw-chips" class="chips"></div>
+        <div class="panel-head" style="margin-top:4px;"><span>Ready for React JSX</span></div>
+        <div id="jsx-out" class="out-box"></div>
+      </div>
+    </div>
+
+    <div class="cta-banner">
+      <div>
+        <h2>Convert any live website on hover — no copy-pasting from DevTools</h2>
+        <p>Install the <strong>CSSLoom</strong> extension (Chrome, Edge &amp; Firefox) to inspect CSS, copy Tailwind/JSX, measure pixel distances, and extract SVGs directly on any page. Free 7-day trial, then $15 one-time.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn" href="../index.html#install">Get CSSLoom Extension</a>
+        <a class="btn" style="background:#10b981;color:#022c22;" href="https://devwhisperer4.gumroad.com/l/cssloom-pro">Buy Lifetime Pro ($15)</a>
+      </div>
+    </div>
+  </div>
+  <div id="toast" class="toast">Copied!</div>
+
+  <script src="../lib/color.js"></script>
+  <script src="../lib/css-extractor.js"></script>
+  <script src="../lib/tailwind-converter.js"></script>
+  <script>
+    const cssInput = document.getElementById("css-input");
+    const chipsEl = document.getElementById("tw-chips");
+    const jsxOut = document.getElementById("jsx-out");
+    const countLabel = document.getElementById("count-label");
+    const btnScale = document.getElementById("btn-scale");
+    const btnExact = document.getElementById("btn-exact");
+    const toast = document.getElementById("toast");
+
+    let exactMode = false;
+    let latestString = "";
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.style.display = "block";
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => { toast.style.display = "none"; }, 1600);
+    }
+
+    function parseCssDeclarations(raw) {
+      const cleaned = raw.replace(/\/\*[\s\S]*?\*\//g, "");
+      const bodyMatch = cleaned.match(/\{([\s\S]*)\}/);
+      const body = bodyMatch ? bodyMatch[1] : cleaned;
+      const map = {};
+      for (const part of body.split(";")) {
+        const idx = part.indexOf(":");
+        if (idx === -1) continue;
+        const prop = part.slice(0, idx).trim().toLowerCase();
+        const val = part.slice(idx + 1).trim().replace(/\s*!important$/i, "");
+        if (prop && val) map[prop] = val;
+      }
+      return map;
+    }
+
+    function convert() {
+      const styles = parseCssDeclarations(cssInput.value);
+      const classes = window.CSSLoom.Tailwind.cssToTailwind(styles, { exactMode });
+      latestString = classes.join(" ");
+      countLabel.textContent = `${classes.length} class${classes.length === 1 ? "" : "es"}`;
+      chipsEl.replaceChildren();
+      for (const cls of classes) {
+        const span = document.createElement("span");
+        span.className = "chip";
+        span.textContent = cls;
+        span.title = "Click to copy class";
+        span.addEventListener("click", () => {
+          navigator.clipboard.writeText(cls);
+          showToast(`Copied ${cls}`);
+        });
+        chipsEl.appendChild(span);
+      }
+      jsxOut.textContent = `className="${latestString}"`;
+    }
+
+    cssInput.addEventListener("input", convert);
+    btnScale.addEventListener("click", () => { exactMode = false; btnScale.classList.add("active"); btnExact.classList.remove("active"); convert(); });
+    btnExact.addEventListener("click", () => { exactMode = true; btnExact.classList.add("active"); btnScale.classList.remove("active"); convert(); });
+    document.getElementById("btn-copy").addEventListener("click", () => {
+      navigator.clipboard.writeText(latestString);
+      showToast("Copied Tailwind classes!");
+    });
+    document.getElementById("btn-sample").addEventListener("click", () => {
+      cssInput.value = `.pricing-card {\n  display: flex;\n  flex-direction: column;\n  gap: 16px;\n  padding: 24px;\n  max-width: 384px;\n  background-color: #0f172a;\n  color: #f8fafc;\n  border: 1px solid #334155;\n  border-radius: 16px;\n  box-shadow: 0 20px 25px rgba(0, 0, 0, 0.25);\n}`;
+      convert();
+    });
+
+    convert();
+  </script>
+</body>
+</html>

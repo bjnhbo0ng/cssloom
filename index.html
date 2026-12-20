@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSSLoom — Inspect CSS, Copy Clean Tailwind CSS & Extract SVGs ($15 One-Time)</title>
+  <meta name="description" content="Fast, 100% local browser extension for Chrome, Edge & Firefox. Inspect CSS on hover, copy clean Tailwind CSS or React JSX, measure pixel spacing, and extract colors, fonts & SVGs — $15 one-time, no subscription." />
+  <meta property="og:title" content="CSSLoom — CSS to Tailwind, React JSX & Asset Inspector ($15 One-Time)" />
+  <meta property="og:description" content="Hover any element to inspect CSS, copy Tailwind CSS or React JSX, measure pixel distances, and extract colors, fonts & SVGs locally." />
+  <meta property="og:url" content="https://bjnhbo0ng.github.io/cssloom/" />
+  <meta property="og:image" content="https://bjnhbo0ng.github.io/cssloom/og-cover.png" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="icon.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "CSSLoom",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Chrome, Microsoft Edge, Firefox",
+    "offers": {
+      "@type": "Offer",
+      "price": "15.00",
+      "priceCurrency": "USD"
+    },
+    "description": "100% local browser extension to inspect CSS on hover, convert to clean Tailwind CSS or React JSX, measure pixel spacing, and extract colors, fonts & SVGs."
+  }
+  </script>
+  <style>
+    :root { --bg:#070b14; --surface:#0f172a; --border:#1e293b; --text:#f8fafc; --muted:#94a3b8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body {
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;
+      background:radial-gradient(circle at 50% 0%, rgba(79,70,229,0.22), transparent 52%), var(--bg);
+      color:var(--text); line-height:1.6;
+    }
+    .wrap { max-width:1060px; margin:0 auto; padding:0 24px; }
+    nav { display:flex; align-items:center; justify-content:space-between; padding:20px 0; border-bottom:1px solid rgba(148,163,184,0.12); flex-wrap:wrap; gap:12px; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:800; font-size:18px; color:#fff; text-decoration:none; }
+    .brand img { width:28px; height:28px; border-radius:7px; }
+    .nav-links { display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+    .nav-links a { color:var(--muted); text-decoration:none; font-size:14px; font-weight:500; }
+    .nav-links a:hover { color:#38bdf8; }
+
+    .hero { text-align:center; padding:68px 0 48px; }
+    .eyebrow { display:inline-block; padding:5px 12px; border-radius:999px; background:rgba(56,189,248,0.12); border:1px solid rgba(56,189,248,0.3); color:#7dd3fc; font-size:12.5px; font-weight:600; margin-bottom:18px; }
+    h1 { font-size:clamp(34px,5vw,54px); line-height:1.1; letter-spacing:-0.03em; margin-bottom:18px; }
+    .grad { background:linear-gradient(90deg,#818cf8,#38bdf8,#34d399); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    .hero p { max-width:660px; margin:0 auto 28px; color:var(--muted); font-size:17px; }
+    .cta-row { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; }
+    .btn { display:inline-flex; align-items:center; gap:8px; padding:13px 20px; border-radius:10px; font-weight:700; font-size:14.5px; text-decoration:none; transition:transform 0.12s ease, filter 0.15s ease; }
+    .btn:hover { transform:translateY(-1px); filter:brightness(1.08); }
+    .btn-primary { background:linear-gradient(135deg,#4f46e5,#0ea5e9); color:#fff; box-shadow:0 10px 30px rgba(79,70,229,0.35); }
+    .btn-green { background:#10b981; color:#022c22; }
+    .btn-outline { background:var(--surface); color:#e2e8f0; border:1px solid var(--border); }
+    .trust-row { margin-top:16px; font-size:13px; color:#64748b; }
+    .hero-img { margin-top:34px; width:100%; border-radius:16px; border:1px solid rgba(56,189,248,0.35); box-shadow:0 24px 60px rgba(0,0,0,0.55); }
+
+    h2 { font-size:28px; text-align:center; margin-bottom:10px; letter-spacing:-0.02em; }
+    .sub { text-align:center; color:var(--muted); margin-bottom:26px; font-size:15px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:18px; padding:24px 0; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:22px; text-decoration:none; color:inherit; transition:border-color 0.15s ease; display:block; }
+    a.card:hover { border-color:#38bdf8; }
+    .card h3 { font-size:16px; margin-bottom:8px; color:#f8fafc; }
+    .card p { font-size:14px; color:var(--muted); }
+    .tag { display:inline-block; font-size:11px; font-weight:700; padding:2px 8px; border-radius:999px; margin-bottom:10px; }
+    .tag-free { background:rgba(16,185,129,0.14); color:#34d399; }
+    .tag-pro { background:rgba(99,102,241,0.2); color:#a5b4fc; }
+    .tag-tool { background:rgba(56,189,248,0.16); color:#7dd3fc; }
+
+    .pricing-box { max-width:540px; margin:36px auto; background:linear-gradient(155deg,#111c36,#0b1120); border:1px solid rgba(56,189,248,0.45); border-radius:16px; padding:30px; text-align:center; box-shadow:0 20px 50px rgba(0,0,0,0.45); }
+    .price-big { font-size:46px; font-weight:800; color:#fff; margin:8px 0 4px; }
+    .price-note { color:#34d399; font-weight:600; font-size:14px; margin-bottom:18px; }
+    .check-list { list-style:none; text-align:left; margin:0 auto 22px; max-width:400px; }
+    .check-list li { padding:5px 0; color:#cbd5e1; font-size:14px; }
+    .check-list li::before { content:"✓ "; color:#34d399; font-weight:800; }
+
+    footer { border-top:1px solid var(--border); padding:28px 0; margin-top:44px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:13px; color:#64748b; }
+    footer a { color:#94a3b8; text-decoration:none; }
+    footer a:hover { color:#fff; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="index.html"><img src="icon.png" alt="CSSLoom" /> CSSLoom</a>
+      <div class="nav-links">
+        <a href="tools/css-to-tailwind.html">CSS &rarr; Tailwind</a>
+        <a href="tools/wcag-contrast.html">WCAG Contrast</a>
+        <a href="tools/svg-repair.html">SVG Repair</a>
+        <a href="alternatives/css-scan-alternative.html">Compare ($15 vs $120)</a>
+        <a href="privacy.html">Privacy</a>
+      </div>
+    </nav>
+
+    <section class="hero" id="install">
+      <span class="eyebrow">Chrome &middot; Edge &middot; Firefox &middot; 100% Local &middot; Zero Subscription</span>
+      <h1>Inspect CSS &amp; copy clean <span class="grad">Tailwind CSS</span> on any website.</h1>
+      <p>Hover any element to inspect box models, WCAG contrast, and clean CSS. Copy Tailwind classes or React JSX in one click, measure pixel spacing, and extract colors, fonts &amp; SVGs — for $15 one-time instead of $120+.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://chromewebstore.google.com/detail/lcnhnahhpcnhldlkmcbpgahlmpfnfhio">Install for Chrome</a>
+        <a class="btn btn-outline" href="https://microsoftedge.microsoft.com/addons/search/CSSLoom">Microsoft Edge</a>
+        <a class="btn btn-outline" href="https://addons.mozilla.org/firefox/addon/cssloom-css-to-tailwind-design/">Firefox</a>
+        <a class="btn btn-green" href="https://devwhisperer4.gumroad.com/l/cssloom-pro">Buy Lifetime Pro — $15</a>
+      </div>
+      <div class="trust-row">7-Day Full Pro Trial (No Card) &middot; Raw CSS Inspector Free Forever &middot; Zero Tracking</div>
+      <img class="hero-img" src="og-cover.png" alt="CSSLoom Pro — CSS to Tailwind, React JSX & Asset Inspector" />
+    </section>
+
+    <section style="padding:36px 0 12px;">
+      <h2>Try Our Free Online Dev Tools (No Install Needed)</h2>
+      <p class="sub">Powered by the exact local-first engine inside CSSLoom.</p>
+      <div class="grid">
+        <a class="card" href="tools/css-to-tailwind.html">
+          <span class="tag tag-tool">FREE WEB TOOL</span>
+          <h3>CSS &rarr; Tailwind Converter &rarr;</h3>
+          <p>Paste any raw CSS block and get clean Tailwind CSS classes (Scale or Exact mode) plus React <code>className</code> output immediately.</p>
+        </a>
+        <a class="card" href="tools/wcag-contrast.html">
+          <span class="tag tag-tool">FREE WEB TOOL</span>
+          <h3>WCAG 2.1 Contrast Checker &rarr;</h3>
+          <p>Test AAA/AA/AA Large accessibility contrast ratios and match any HEX/RGB color to its closest Tailwind palette token.</p>
+        </a>
+        <a class="card" href="tools/svg-repair.html">
+          <span class="tag tag-tool">FREE WEB TOOL</span>
+          <h3>SVG ViewBox Fixer &amp; Sanitizer &rarr;</h3>
+          <p>Repair copied inline SVGs by adding missing <code>xmlns</code>/<code>viewBox</code>, resolving <code>currentColor</code>, and downloading Figma-ready <code>.svg</code> files.</p>
+        </a>
+      </div>
+    </section>
+
+    <section id="features" style="padding:28px 0;">
+      <h2>Everything Developers &amp; Designers Need Locally</h2>
+      <p class="sub">Built in an isolated Shadow DOM with zero external tracking.</p>
+      <div class="grid">
+        <div class="card">
+          <span class="tag tag-free">FREE FOREVER</span>
+          <h3>Hover CSS &amp; Pixel Distance Ruler</h3>
+          <p>Box-model margin/padding overlay, clean filtered CSS, keyboard DOM walking (&uarr;&darr;&larr;&rarr;), WCAG 2.1 badges, and hold-Alt pixel distance ruler.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-pro">PRO &middot; 7-DAY TRIAL</span>
+          <h3>Smart Tailwind &amp; React JSX Export</h3>
+          <p>Maps 120+ CSS rules to Tailwind classes (Scale or Exact) and exports clean HTML + Tailwind or React JSX components in one click.</p>
+        </div>
+        <div class="card">
+          <span class="tag tag-pro">PRO &middot; 7-DAY TRIAL</span>
+          <h3>Page Assets &amp; W3C Design Tokens</h3>
+          <p>Extract page color palettes (:root CSS / Tailwind config), typography hierarchies (W3C Tokens JSON), auto-repaired SVGs, and images.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="pricing-box">
+        <span class="tag tag-pro">LIFETIME LICENSE</span>
+        <h3>CSSLoom Pro</h3>
+        <div class="price-big">$15</div>
+        <div class="price-note">Pay once &middot; Own forever &middot; Free updates &middot; Chrome, Edge &amp; Firefox</div>
+        <ul class="check-list">
+          <li>Unlimited CSS &rarr; Tailwind CSS (Scale &amp; Exact modes)</li>
+          <li>HTML + Tailwind &amp; React JSX component export</li>
+          <li>Live inline CSS editing directly on any webpage</li>
+          <li>Full Page Color, Typography, SVG &amp; Image extractor</li>
+          <li>Export :root CSS vars, Tailwind config &amp; W3C Tokens JSON</li>
+          <li>100% local processing — zero tracking, no account needed</li>
+        </ul>
+        <a class="btn btn-green" style="width:100%;justify-content:center;" href="https://devwhisperer4.gumroad.com/l/cssloom-pro">Get CSSLoom Pro License ($15)</a>
+        <div style="margin-top:12px;font-size:13px;"><a href="alternatives/css-scan-alternative.html" style="color:#7dd3fc;">See full comparison vs CSS Scan ($120) &amp; MiroMiro (&euro;99) &rarr;</a></div>
+      </div>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 CSSLoom Studio. Built for developers &amp; designers.</span>
+      <div style="display:flex;gap:16px;">
+        <a href="alternatives/css-scan-alternative.html">Compare</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="mailto:bjnhbo0ng.devtools@gmail.com">Support</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
